@@ -6,6 +6,11 @@ Paths in this file and in `.agents/` are relative to the directory containing th
 
 <!-- CORE-RULES:START -->
 
+## Scope
+
+- This repo is a frozen fork of dbt OSS, which supports many adapters. Loom Warehouse supports only DuckDB.
+- Adapter changes go only to the DuckDB adapter (e.g. the `DuckDB` arms in `dbt-adapter`, `dbt_macro_assets/dbt-duckdb/`). Leave every other adapter as forked.
+
 ## Core rules
 
 - Follow existing code style and patterns in the given crate/module.
@@ -47,3 +52,28 @@ Skills live in `.agents/skills/`; `.claude/skills` points to the same directory.
 - When writing, running or recording adapter record/replay tests (end-to-end tests against a warehouse): `crates/dbt-sa-adapter-tests/README.md`
 - Always check for nested `AGENTS.md` files in subdirectories you modify
 - If context is not enough, try reading repo overview / architecture as last resort: `README.md`
+
+## Just Recipes
+
+Run from the repo root. `just` with no args lists them.
+
+| Recipe | Use it when |
+|---|---|
+| `just preview` | Live-preview the Loom Warehouse docs site (`docusaurus/`, Docusaurus) at `localhost:3000/loom-warehouse/`. Installs deps via pnpm first. **"start preview", "start docs", "docs dev", "preview the docs" all mean this.** |
+| `just build` | Compile the debug `dbt` binary (timed; logs one JSON record to `docs/build-times/`) |
+| `just dev` | `just build`, then `dbt deps` + `dbt build` on `_test-project/` |
+| `just prewarm` | `just build -NoLog` + the `dbt-sa-cli` test binaries. The post-checkout hook runs it in the background for every new worktree (~10 min, `target/prewarm.log`); you rarely run it by hand |
+| `just check [crate]` | `cargo fmt --check` + `cargo clippy -D warnings`. Default: every crate changed vs main; name one to narrow. Compiles to type-check only; ~7s when nothing changed |
+| `just test [crate]` | `cargo nextest run`. Default: every crate changed vs main; name one to narrow. ~3s when nothing changed |
+| `just gate [crate]` | The local gate before pushing: fmt + clippy + nextest across the whole workspace — what CI runs. ~3 min. Name a crate to run the same steps on it alone |
+| `just dbt <args>` | Run the already-built debug binary on the test project, no compile (e.g. `just dbt run`) |
+| `just py-env` | (Re)create the venv Python models run in (`_test-project/project/.venv`, polars + pyarrow + duckdb) |
+| `just clean` | Delete test project outputs (target, logs, dbt_packages, external data files) |
+
+`just preview` is a long-running dev server — start it in the background.
+
+Each worktree has its own `target/`; nothing is shared between worktrees (see `_test-project/tools/just.md`). A new worktree is prewarmed by `.githooks/post-checkout`, which each clone enables once with `git config core.hooksPath .githooks`. It runs at below-normal priority; set `LOOM_NO_PREWARM=1` when running `git worktree add` to skip it.
+
+## Test Suite
+
+Not testing suite for this repo right now. do not run tests in dev-log.
