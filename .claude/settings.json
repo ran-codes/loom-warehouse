@@ -1,0 +1,16 @@
+{
+  "env": {
+    "DISABLE_AUTOUPDATER": "1"
+  },
+  "autoMemoryEnabled": false,
+  "statusLine": {
+    "type": "command",
+    "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/statusline-command.sh\"",
+    "refreshInterval": 60
+  },
+  "permissions": {
+    "defaultMode": "auto"
+  },
+  "promptSuggestionEnabled": false,
+  "awaySummaryEnabled": false
+}

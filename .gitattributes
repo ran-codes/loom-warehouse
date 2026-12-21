@@ -1,0 +1,6 @@
+# Auto detect text files and perform LF normalization
+* text=auto eol=lf
+
+# Test fixtures whose CRLF bytes are the point of the test: keep them as committed
+crates/dbt-csv/test/data/empty_header_crlf.csv -text
+crates/dbt-df-providers/tests/data/repro_multiline_seed.csv -text
