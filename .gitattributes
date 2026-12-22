@@ -1,0 +1,11 @@
+# Auto detect text files and perform LF normalization
+* text=auto eol=lf
+
+# Test fixtures whose CRLF bytes are the point of the test: keep them as committed
+crates/dbt-csv/test/data/empty_header_crlf.csv -text
+crates/dbt-df-providers/tests/data/repro_multiline_seed.csv -text
+
+# Upstream dbt commits these with CRLF: keep upstream's bytes so syncs stay conflict-free
+certificates/dbt_labs_inc.crt -text
+crates/dbt-init/assets/*/seeds/*.csv -text
+crates/dbt-loader/src/dbt_macro_assets/dbt-fabricspark/** -text

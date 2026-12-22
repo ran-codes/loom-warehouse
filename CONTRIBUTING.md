@@ -1,5 +1,26 @@
 # Contributing to dbt
 
+## loom-warehouse local setup
+
+This repo started from `dbt-labs/dbt` but is not a GitHub fork. These are per-clone decisions; git does not carry them, so apply them on every new clone.
+
+- **Remotes: `origin` only.** `origin` is `ran-codes/loom-warehouse`. Do not add an `upstream` remote pointing at `dbt-labs/dbt` — tools that prefer `upstream` resolve issue and PR links to the dbt repo. Check with `git remote -v`.
+- **Syncing with upstream: fetch by URL.** This repo tracks `dbt-labs/dbt` main without a standing `upstream` remote: `git fetch https://github.com/dbt-labs/dbt.git main`, then merge `FETCH_HEAD` on a branch and open a PR.
+- **`gh` default repo: `ran-codes/loom-warehouse`.** Check with `gh repo set-default --view`; set with `gh repo set-default ran-codes/loom-warehouse`.
+- **Line endings: LF.** `.gitattributes` pins `* text=auto eol=lf`, but a Windows clone made before that rule (or with `core.autocrlf=true`) keeps CRLF on disk. On a clean tree, refresh once:
+
+  ```sh
+  git rm -r --cached -q :/ && git reset --hard
+  ```
+
+  This discards uncommitted edits. Each worktree needs its own run.
+- **Worktree prewarm hook on.** `git config core.hooksPath .githooks` — then every `git worktree add` builds the new worktree in the background. Git never enables repo hooks by itself. Details: the [Worktrees and builds](https://ran-codes.github.io/loom-warehouse/dev-guides/worktrees/) dev guide (`docusaurus/docs/dev-guides/worktrees.md`).
+- **Windows: Developer Mode on.** Some tests create symlinks (`dbt-deps` installs `local:` packages that way), and Windows refuses symlinks from a normal user unless Developer Mode is on — they fail with os error 1314. Settings → System → For developers → Developer Mode. Once per machine, not per clone; leave it on.
+
+The rest of this file is the inherited dbt guide.
+
+---
+
 There are many ways to contribute to the ongoing development of dbt, including code, discussions, and issues. We encourage you to first read our higher-level document: "[Expectations for Open Source Contributors](https://docs.getdbt.com/community/resources/oss-expectations)".
 
 ### Notes

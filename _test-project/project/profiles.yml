@@ -1,0 +1,14 @@
+jaffle_shop:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: external/jaffle_shop.duckdb
+      python_executable: .venv/Scripts/python.exe
+      external_root: external/
+      schema: external
+      config_options:
+        temp_directory: 'external/.tmp'
+      settings:
+        threads: 4
+        memory_limit: '4GB'
