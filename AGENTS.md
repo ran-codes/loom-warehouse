@@ -8,7 +8,7 @@ Paths in this file and in `.agents/` are relative to the directory containing th
 
 ## Scope
 
-- This repo is a frozen fork of dbt OSS, which supports many adapters. Loom Warehouse supports only DuckDB.
+- This repo is a fork of dbt OSS that tracks `dbt-labs/dbt` main; syncs bring upstream in (see `CONTRIBUTING.md`). dbt supports many adapters; Loom Warehouse supports only DuckDB.
 - Adapter changes go only to the DuckDB adapter (e.g. the `DuckDB` arms in `dbt-adapter`, `dbt_macro_assets/dbt-duckdb/`). Leave every other adapter as forked.
 
 ## Core rules

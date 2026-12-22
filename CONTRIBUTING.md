@@ -5,6 +5,7 @@
 This repo started from `dbt-labs/dbt` but is not a GitHub fork. These are per-clone decisions; git does not carry them, so apply them on every new clone.
 
 - **Remotes: `origin` only.** `origin` is `ran-codes/loom-warehouse`. Do not add an `upstream` remote pointing at `dbt-labs/dbt` — tools that prefer `upstream` resolve issue and PR links to the dbt repo. Check with `git remote -v`.
+- **Syncing with upstream: fetch by URL.** This repo tracks `dbt-labs/dbt` main without a standing `upstream` remote: `git fetch https://github.com/dbt-labs/dbt.git main`, then merge `FETCH_HEAD` on a branch and open a PR.
 - **`gh` default repo: `ran-codes/loom-warehouse`.** Check with `gh repo set-default --view`; set with `gh repo set-default ran-codes/loom-warehouse`.
 - **Line endings: LF.** `.gitattributes` pins `* text=auto eol=lf`, but a Windows clone made before that rule (or with `core.autocrlf=true`) keeps CRLF on disk. On a clean tree, refresh once:
 

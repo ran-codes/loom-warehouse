@@ -123,7 +123,10 @@ homepage = "https://ran-codes.github.io/loom-warehouse/"
 keywords = ["sql", "parquet", "json", "csv", "dbt"]
 license = "Apache-2.0"
 repository = "https://github.com/ran-codes/loom-warehouse"
-version = "0.1.0"
+# Keep upstream's version: it becomes the Jinja `dbt_version`, and upstream
+# macros branch on `dbt_version.startswith('2.')`. A Loom number here would
+# silently send them down their dbt 1.x paths.
+version = "2.0.11"
 
 [patch.crates-io]
 
